@@ -1,5 +1,6 @@
 import express from 'express';
 import pool from './db.js';
+import authRoutes from './routes/auth.js';
 
 const app = express();
 const PORT = process.env.PORT || 5000;
@@ -10,6 +11,8 @@ app.get('/api/health', async (req, res) => {
   const result = await pool.query('SELECT NOW() AS time');
   res.json({ status: 'ok', databaseTime: result.rows[0].time });
 });
+
+app.use('/api/auth', authRoutes);
 
 app.listen(PORT, () => {
   console.log(`Server running on http://localhost:${PORT}`);
