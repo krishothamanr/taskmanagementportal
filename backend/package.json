@@ -5,7 +5,8 @@
   "type": "module",
   "scripts": {
     "dev": "node --env-file-if-exists=.env --watch server.js",
-    "start": "node --env-file-if-exists=.env server.js"
+    "start": "node --env-file-if-exists=.env server.js",
+    "make-admin": "node --env-file-if-exists=.env scripts/make-admin.js"
   },
   "dependencies": {
     "bcrypt": "^6.0.0",
