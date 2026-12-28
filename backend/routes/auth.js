@@ -2,6 +2,7 @@ import { Router } from 'express';
 import bcrypt from 'bcrypt';
 import pool from '../db.js';
 import { createToken } from '../token.js';
+import { requireAuth } from '../middleware/auth.js';
 
 const router = Router();
 
@@ -79,6 +80,10 @@ router.post('/login', async (req, res) => {
 router.post('/logout', (req, res) => {
   res.clearCookie('token', COOKIE_OPTIONS);
   res.json({ message: 'Logged out' });
+});
+
+router.get('/me', requireAuth, (req, res) => {
+  res.json({ user: req.user });
 });
 
 export default router;

@@ -9,3 +9,11 @@ if (!JWT_SECRET) {
 export function createToken(userId) {
   return jwt.sign({ userId }, JWT_SECRET, { expiresIn: '1d' });
 }
+
+export function readToken(token) {
+  try {
+    return jwt.verify(token, JWT_SECRET).userId;
+  } catch {
+    return null;
+  }
+}
