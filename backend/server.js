@@ -3,6 +3,7 @@ import cookieParser from 'cookie-parser';
 import pool from './db.js';
 import authRoutes from './routes/auth.js';
 import userRoutes from './routes/users.js';
+import taskRoutes from './routes/tasks.js';
 import { notFound, handleError } from './middleware/errors.js';
 
 
@@ -20,6 +21,7 @@ app.get('/api/health', async (req, res) => {
 
 app.use('/api/auth', authRoutes);
 app.use('/api/users', userRoutes);
+app.use('/api/tasks', taskRoutes);
 
 app.use(notFound);
 app.use(handleError);
