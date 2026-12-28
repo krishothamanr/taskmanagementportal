@@ -3,12 +3,10 @@ import bcrypt from 'bcrypt';
 import pool from '../db.js';
 import { createToken } from '../token.js';
 import { requireAuth } from '../middleware/auth.js';
+import { SALT_ROUNDS, UNIQUE_VIOLATION, validateRegistration } from '../userRules.js';
 
 const router = Router();
 
-const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-const SALT_ROUNDS = 12;
-const UNIQUE_VIOLATION = '23505';
 const ONE_DAY_MS = 24 * 60 * 60 * 1000;
 const COOKIE_OPTIONS = {
   httpOnly: true,
@@ -16,18 +14,7 @@ const COOKIE_OPTIONS = {
   secure: process.env.NODE_ENV === 'production',
 };
 
-function validateRegistration({ name, email, password }) {
-  if (typeof name !== 'string' || !name.trim() || name.trim().length > 100) {
-    return 'Name is required and must be at most 100 characters';
-  }
-  if (typeof email !== 'string' || !EMAIL_PATTERN.test(email.trim()) || email.trim().length > 255) {
-    return 'A valid email is required';
-  }
-  if (typeof password !== 'string' || password.length < 8 || Buffer.byteLength(password) > 72) {
-    return 'Password must be 8 to 72 characters';
-  }
-  return null;
-}
+
 
 router.post('/register', async (req, res) => {
   const body = req.body ?? {};

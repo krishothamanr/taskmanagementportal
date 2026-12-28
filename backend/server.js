@@ -2,10 +2,13 @@ import express from 'express';
 import cookieParser from 'cookie-parser';
 import pool from './db.js';
 import authRoutes from './routes/auth.js';
+import userRoutes from './routes/users.js';
 import { notFound, handleError } from './middleware/errors.js';
+
 
 const app = express();
 const PORT = process.env.PORT || 5000;
+
 
 app.use(express.json());
 app.use(cookieParser());
@@ -16,6 +19,7 @@ app.get('/api/health', async (req, res) => {
 });
 
 app.use('/api/auth', authRoutes);
+app.use('/api/users', userRoutes);
 
 app.use(notFound);
 app.use(handleError);
