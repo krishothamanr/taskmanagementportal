@@ -1,0 +1,191 @@
+/* Design values used by every page */
+:root {
+  --window: #0f0f0f;
+  --panel: #161616;
+  --raised: #1e1e1e;
+  --line: #2a2a2a;
+  --line-strong: #383838;
+
+  --text: #f1f1f0;
+  --text-soft: #b4b4b1;
+  --text-muted: #8f8f8c;
+
+  --sky: #7cc0f4;
+  --green: #4bcf86;
+  --amber: #f0b95a;
+  --red: #ff8a78;
+
+  color-scheme: dark;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100dvh;
+  font: 400 13.5px/1.5 'Inter Variable', sans-serif;
+  color: var(--text);
+  background: #3b7fc0 url('./assets/landscape.webp') 60% 70% / cover fixed;
+  image-rendering: pixelated;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1,
+h2,
+h3,
+p {
+  margin: 0;
+}
+
+button,
+input {
+  font: inherit;
+  color: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+input {
+  caret-color: var(--sky);
+}
+
+::selection {
+  background: var(--sky);
+  color: #0b1a26;
+}
+
+:focus-visible {
+  outline: 2px solid var(--sky);
+  outline-offset: 2px;
+}
+
+.brand {
+  font-size: 19px;
+  font-weight: 680;
+  letter-spacing: -0.035em;
+}
+
+.icon {
+  width: 16px;
+  height: 16px;
+  flex: none;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* Buttons */
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  height: 32px;
+  padding: 0 12px;
+  border: 1px solid var(--line-strong);
+  border-radius: 8px;
+  background: linear-gradient(#2a2a2a, #1f1f1f);
+  box-shadow: inset 0 1px 0 #ffffff12, 0 1px 2px #0006;
+  font-weight: 500;
+  white-space: nowrap;
+  transition: filter 0.2s;
+}
+
+.button:hover {
+  filter: brightness(1.18);
+}
+
+.button:active {
+  transform: translateY(1px);
+}
+
+.button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+  filter: none;
+}
+
+.button-white {
+  border-color: #fff;
+  background: linear-gradient(#fff, #e9e9e7);
+  color: #141414;
+  font-weight: 600;
+}
+
+.button-white:hover {
+  filter: brightness(0.93);
+}
+
+.link-button {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: #fff;
+  font-weight: 550;
+  text-decoration: underline;
+  text-decoration-color: #ffffff55;
+  text-underline-offset: 4px;
+}
+
+.link-button:hover {
+  text-decoration-color: #fff;
+}
+
+/* Form fields */
+.field {
+  display: grid;
+  gap: 6px;
+}
+
+.field label {
+  color: var(--text-soft);
+  font-weight: 500;
+}
+
+.input {
+  width: 100%;
+  height: 40px;
+  padding: 0 12px;
+  border: 1px solid #ffffff1f;
+  border-radius: 9px;
+  background: #ffffff0d;
+  transition: border-color 0.2s;
+}
+
+.input:hover {
+  border-color: #ffffff38;
+}
+
+.input:focus {
+  border-color: transparent;
+  outline: 2px solid var(--sky);
+  outline-offset: 0;
+}
+
+/* Stops the browser painting autofilled fields in its own colour */
+.input:-webkit-autofill {
+  -webkit-text-fill-color: var(--text);
+  box-shadow: inset 0 0 0 40px #24282b;
+}
+
+.form-error {
+  display: flex;
+  gap: 7px;
+  color: var(--red);
+}
+
+.form-error .icon {
+  margin-top: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    transition: none !important;
+  }
+}
