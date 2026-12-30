@@ -5,6 +5,7 @@ import { requireAuth, requireAdmin } from '../middleware/auth.js';
 const router = Router();
 
 const FOREIGN_KEY_VIOLATION = '23503';
+const USER_STATUSES = ['pending', 'in_progress', 'completed'];
 
 function validateTask({ title, description, assigned_to }) {
   if (typeof title !== 'string' || !title.trim() || title.trim().length > 200) {
@@ -30,6 +31,13 @@ router.get('/', requireAuth, requireAdmin, async (req, res) => {
   res.json({ tasks: result.rows });
 });
 
+router.get('/mine',requireAuth, async (req,res) => {
+  const result = await pool.query(
+    'SELECT tasks.id, tasks.title,tasks.description, tasks.status, tasks.created_at FROM tasks WHERE tasks.assigned_to = $1 ORDER BY tasks.id ', [req.user.id]
+  );
+  res.json({ tasks:result.rows})
+});
+
 router.post('/', requireAuth, requireAdmin, async (req, res) => {
   const body = req.body ?? {};
   const validationError = validateTask(body);
@@ -51,6 +59,29 @@ router.post('/', requireAuth, requireAdmin, async (req, res) => {
     }
     throw error;
   }
+});
+
+router.patch('/:id/status', requireAuth, async (req, res) => {
+  const id = Number(req.params.id);
+  if (!Number.isInteger(id)) {
+    return res.status(400).json({ error: 'Invalid task id' });
+  }
+
+  const { status } = req.body ?? {};
+  if (!USER_STATUSES.includes(status)) {
+    return res.status(400).json({ error: 'Status must be pending, in_progress or completed' });
+  }
+
+  const result = await pool.query(
+    `UPDATE tasks SET status = $1
+     WHERE id = $2 AND assigned_to = $3 AND status <> 'closed'
+     RETURNING id, title, description, status, created_at`,
+    [status, id, req.user.id]
+  );
+  if (result.rows.length === 0) {
+    return res.status(404).json({ error: 'Task not found or already closed' });
+  }
+  res.json({ task: result.rows[0] });
 });
 
 export default router;
