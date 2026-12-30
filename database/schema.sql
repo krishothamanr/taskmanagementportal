@@ -11,7 +11,7 @@ CREATE TABLE tasks (
   id          INTEGER GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
   title       VARCHAR(200) NOT NULL,
   description TEXT         NOT NULL,
-  status      VARCHAR(20)  NOT NULL DEFAULT 'pending' CHECK (status IN ('pending', 'in_progress', 'completed')),
+  status      VARCHAR(20)  NOT NULL DEFAULT 'pending' CHECK (status IN ('pending', 'in_progress', 'completed', 'closed')),
   assigned_to INTEGER      NOT NULL REFERENCES users(id) ON DELETE RESTRICT,
   created_at  TIMESTAMPTZ  NOT NULL DEFAULT NOW()
 );
@@ -25,3 +25,5 @@ CREATE TABLE submissions (
   feedback      TEXT,
   submitted_at  TIMESTAMPTZ  NOT NULL DEFAULT NOW()
 );
+
+CREATE UNIQUE INDEX one_pending_review_per_task ON submissions(task_id) WHERE review_status = 'pending';

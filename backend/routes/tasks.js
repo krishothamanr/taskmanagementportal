@@ -33,11 +33,19 @@ router.get('/', requireAuth, requireAdmin, async (req, res) => {
   res.json({ tasks: result.rows });
 });
 
-router.get('/mine',requireAuth, async (req,res) => {
+router.get('/mine', requireAuth, async (req, res) => {
   const result = await pool.query(
-    'SELECT tasks.id, tasks.title,tasks.description, tasks.status, tasks.created_at FROM tasks WHERE tasks.assigned_to = $1 ORDER BY tasks.id ', [req.user.id]
+    `SELECT tasks.id, tasks.title, tasks.description, tasks.status, tasks.created_at,
+            submissions.review_status, submissions.feedback
+     FROM tasks
+     LEFT JOIN submissions ON submissions.id = (
+       SELECT MAX(latest.id) FROM submissions AS latest WHERE latest.task_id = tasks.id
+     )
+     WHERE tasks.assigned_to = $1
+     ORDER BY tasks.id`,
+    [req.user.id]
   );
-  res.json({ tasks:result.rows})
+  res.json({ tasks: result.rows });
 });
 
 router.post('/', requireAuth, requireAdmin, async (req, res) => {
