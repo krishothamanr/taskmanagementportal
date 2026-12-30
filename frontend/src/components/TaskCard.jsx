@@ -1,8 +1,18 @@
-export default function TaskCard({ title, status }) {
+import Status, { getLook } from './Status.jsx';
+import './TaskCard.css';
+
+export default function TaskCard({ task, onOpen }) {
+  const look = getLook(task);
+
   return (
-    <article>
-      <h2>{title}</h2>
-      <p>Status: {status}</p>
-    </article>
+    <button className={`task-card look-${look}`} onClick={onOpen}>
+      <span className="pictures">
+        <i />
+        <i />
+        <i />
+      </span>
+      <strong>{task.title}</strong>
+      <Status name={look} />
+    </button>
   );
 }

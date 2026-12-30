@@ -1,0 +1,20 @@
+.status {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  vertical-align: middle;
+  font-weight: 500;
+}
+
+.status-pending { color: #c3cbe8; }
+.status-in_progress { color: var(--sky); }
+.status-completed { color: var(--amber); }
+.status-closed { color: var(--green); }
+.status-changes { color: var(--red); }
+
+/* The picture that goes with each status */
+.look-pending { --picture: url('../assets/task-pending.webp'); }
+.look-in_progress { --picture: url('../assets/task-in-progress.webp'); }
+.look-completed,
+.look-closed { --picture: url('../assets/task-completed.webp'); }
+.look-changes { --picture: url('../assets/task-changes.webp'); }

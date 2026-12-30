@@ -20,6 +20,8 @@
 
 * {
   box-sizing: border-box;
+  scrollbar-width: thin;
+  scrollbar-color: #3a3a3a transparent;
 }
 
 body {
@@ -28,7 +30,6 @@ body {
   font: 400 13.5px/1.5 'Inter Variable', sans-serif;
   color: var(--text);
   background: #3b7fc0 url('./assets/landscape.webp') 60% 70% / cover fixed;
-  image-rendering: pixelated;
   -webkit-font-smoothing: antialiased;
 }
 
@@ -40,7 +41,8 @@ p {
 }
 
 button,
-input {
+input,
+textarea {
   font: inherit;
   color: inherit;
 }
@@ -49,7 +51,8 @@ button {
   cursor: pointer;
 }
 
-input {
+input,
+textarea {
   caret-color: var(--sky);
 }
 
@@ -122,6 +125,12 @@ input {
   filter: brightness(0.93);
 }
 
+.button-metal {
+  border-color: #666;
+  background: linear-gradient(100deg, #333, #5a5a59 55%, #3b3b3b);
+  color: #fff;
+}
+
 .link-button {
   padding: 0;
   border: 0;
@@ -155,7 +164,20 @@ input {
   border: 1px solid #ffffff1f;
   border-radius: 9px;
   background: #ffffff0d;
+  color: var(--text);
   transition: border-color 0.2s;
+}
+
+textarea.input {
+  display: block;
+  height: auto;
+  min-height: 76px;
+  padding: 9px 12px;
+  resize: vertical;
+}
+
+.input::placeholder {
+  color: #a0a09d;
 }
 
 .input:hover {

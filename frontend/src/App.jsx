@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import { api } from './api.js';
 import AuthPage from './pages/AuthPage.jsx';
+import UserDashboard from './pages/UserDashboard.jsx';
 
 export default function App() {
   const [user, setUser] = useState(null);
@@ -26,7 +27,11 @@ export default function App() {
     return <AuthPage onLogin={setUser} />;
   }
 
-  // Temporary: the dashboard replaces this
+  if (user.role === 'user') {
+    return <UserDashboard user={user} onLogout={() => setUser(null)} />;
+  }
+
+  // Temporary: the admin dashboard replaces this
   return (
     <main style={{ width: 320, margin: '20vh auto', padding: 24, borderRadius: 16, background: 'var(--window)' }}>
       <h1>Hi, {user.name}</h1>

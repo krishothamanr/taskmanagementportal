@@ -1,0 +1,78 @@
+.task-card {
+  flex: 1 1 190px;
+  max-width: 290px;
+  min-width: 0;
+  padding: 5px 5px 11px;
+  border: 1px solid var(--line);
+  border-radius: 13px;
+  background: linear-gradient(150deg, #202020 45%, #2b2b2b);
+  text-align: left;
+  transition: border-color 0.25s;
+}
+
+.task-card:hover {
+  border-color: #5a5a59;
+}
+
+.task-card strong {
+  display: block;
+  margin: 10px 8px 2px;
+  overflow: hidden;
+  font-weight: 580;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.task-card .status {
+  margin-left: 8px;
+}
+
+/* Three stacked pictures: left, right, then the front one */
+.pictures {
+  display: grid;
+  place-items: center;
+  height: 112px;
+  overflow: hidden;
+  border-radius: 9px;
+  background: radial-gradient(#ffffff17 0.7px, transparent 0.8px) 0 0 / 7px 7px, #121212;
+}
+
+.pictures i {
+  grid-area: 1 / 1;
+  width: 108px;
+  height: 81px;
+  border: 1px solid #ffffff80;
+  border-radius: 13px;
+  background: var(--picture) center / cover;
+  box-shadow: 0 8px 16px -6px #000c;
+  transition: transform 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.pictures i:nth-child(1) {
+  transform: translateX(-48%) scale(0.8);
+  filter: brightness(0.5);
+}
+
+.pictures i:nth-child(2) {
+  transform: translateX(48%) scale(0.8);
+  filter: brightness(0.5);
+}
+
+.pictures i:nth-child(3) {
+  z-index: 1;
+}
+
+.task-card:hover i:nth-child(1) {
+  transform: translateX(-62%) scale(0.8) rotate(-5deg);
+}
+
+.task-card:hover i:nth-child(2) {
+  transform: translateX(62%) scale(0.8) rotate(5deg);
+}
+
+@media (max-width: 760px) {
+  .task-card {
+    flex: 0 0 190px;
+    scroll-snap-align: start;
+  }
+}
