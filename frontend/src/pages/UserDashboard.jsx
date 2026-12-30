@@ -2,8 +2,10 @@ import { useEffect, useState } from 'react';
 import { api } from '../api.js';
 import AppWindow from '../components/AppWindow.jsx';
 import Icon from '../components/Icon.jsx';
+import ReviewStatus from '../components/ReviewStatus.jsx';
 import { STATUSES } from '../components/Status.jsx';
 import TaskCard from '../components/TaskCard.jsx';
+import TaskDetails from '../components/TaskDetails.jsx';
 import TaskRow from '../components/TaskRow.jsx';
 import './Dashboard.css';
 
@@ -130,10 +132,12 @@ export default function UserDashboard({ user, onLogout }) {
               <TaskRow
                 key={task.id}
                 task={task}
+                info={<ReviewStatus status={task.review_status} />}
                 isOpen={task.id === openId}
                 onToggle={() => setOpenId(task.id === openId ? null : task.id)}
-                onChanged={loadTasks}
-              />
+              >
+                <TaskDetails task={task} onChanged={loadTasks} />
+              </TaskRow>
             ))}
           </tbody>
         </table>

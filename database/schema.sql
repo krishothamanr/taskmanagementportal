@@ -20,7 +20,7 @@ CREATE TABLE submissions (
   id            INTEGER GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
   task_id       INTEGER      NOT NULL REFERENCES tasks(id) ON DELETE CASCADE,
   description   TEXT         NOT NULL,
-  github_link   VARCHAR(255) NOT NULL,
+  github_link   VARCHAR(255) 
   review_status VARCHAR(20)  NOT NULL DEFAULT 'pending' CHECK (review_status IN ('pending', 'approved', 'rejected')),
   feedback      TEXT,
   submitted_at  TIMESTAMPTZ  NOT NULL DEFAULT NOW()

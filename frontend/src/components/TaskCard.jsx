@@ -1,7 +1,7 @@
 import Status, { getLook } from './Status.jsx';
 import './TaskCard.css';
 
-export default function TaskCard({ task, onOpen }) {
+export default function TaskCard({ task, note, onOpen }) {
   const look = getLook(task);
 
   return (
@@ -12,7 +12,7 @@ export default function TaskCard({ task, onOpen }) {
         <i />
       </span>
       <strong>{task.title}</strong>
-      <Status name={look} />
+      <span className="task-card-note">{note ?? <Status name={look} />}</span>
     </button>
   );
 }

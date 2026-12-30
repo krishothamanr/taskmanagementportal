@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
 import { api } from './api.js';
+import AdminDashboard from './pages/AdminDashboard.jsx';
 import AuthPage from './pages/AuthPage.jsx';
 import UserDashboard from './pages/UserDashboard.jsx';
 
@@ -14,11 +15,6 @@ export default function App() {
       .finally(() => setIsLoading(false));
   }, []);
 
-  async function handleLogout() {
-    await api('/auth/logout', 'POST');
-    setUser(null);
-  }
-
   if (isLoading) {
     return null;
   }
@@ -27,16 +23,6 @@ export default function App() {
     return <AuthPage onLogin={setUser} />;
   }
 
-  if (user.role === 'user') {
-    return <UserDashboard user={user} onLogout={() => setUser(null)} />;
-  }
-
-  // Temporary: the admin dashboard replaces this
-  return (
-    <main style={{ width: 320, margin: '20vh auto', padding: 24, borderRadius: 16, background: 'var(--window)' }}>
-      <h1>Hi, {user.name}</h1>
-      <p style={{ margin: '4px 0 16px' }}>You are logged in as {user.role}.</p>
-      <button className="button" onClick={handleLogout}>Log out</button>
-    </main>
-  );
+  const Dashboard = user.role === 'admin' ? AdminDashboard : UserDashboard;
+  return <Dashboard user={user} onLogout={() => setUser(null)} />;
 }

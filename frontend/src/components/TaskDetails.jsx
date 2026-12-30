@@ -89,7 +89,7 @@ export default function TaskDetails({ task, onChanged }) {
               <textarea className="input" id="work" name="description" required />
             </div>
             <div className="field">
-              <label htmlFor="link">GitHub link</label>
+              <label htmlFor="link">GitHub link(optional)</label>
               <input
                 className="input"
                 id="link"
@@ -99,7 +99,6 @@ export default function TaskDetails({ task, onChanged }) {
                 pattern="https://github\.com/.+"
                 title="Use a link that starts with https://github.com/"
                 maxLength={255}
-                required
               />
             </div>
             <button className="button button-metal" disabled={isSaving}>

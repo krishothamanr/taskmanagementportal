@@ -85,11 +85,14 @@ router.patch('/:id/status', requireAuth, async (req, res) => {
   const result = await pool.query(
     `UPDATE tasks SET status = $1
      WHERE id = $2 AND assigned_to = $3 AND status <> 'closed'
+       AND NOT EXISTS (
+         SELECT 1 FROM submissions WHERE task_id = tasks.id AND review_status = 'pending'
+       )
      RETURNING id, title, description, status, created_at`,
     [status, id, req.user.id]
   );
   if (result.rows.length === 0) {
-    return res.status(404).json({ error: 'Task not found or already closed' });
+    return res.status(404).json({ error: 'This task was not found, is closed, or is waiting for review' });
   }
   res.json({ task: result.rows[0] });
 });
@@ -101,11 +104,11 @@ router.post('/:id/submissions', requireAuth, async (req, res) => {
     return res.status(400).json({ error: 'Invalid task id' });
   }
 
-  const {description , github_link} = req.body ?? {};
+  const {description , github_link = ''} = req.body ?? {};
   if (typeof description !== 'string' || !description.trim()) {
     return res.status(400).json({ error: 'Description is required' });
   }
-  if (typeof github_link !== 'string' || github_link.trim().length > 255 || !github_link.trim().startsWith('https://github.com/')) {
+  if (typeof github_link !== 'string' || github_link.trim().length > 255) {
     return res.status(400).json({ error: 'A valid GitHub link is required' });
   }
   const taskResult = await pool.query(
@@ -125,7 +128,7 @@ router.post('/:id/submissions', requireAuth, async (req, res) => {
       `INSERT INTO submissions (task_id, description, github_link)
        VALUES ($1, $2, $3)
        RETURNING id, task_id, description, github_link, review_status, submitted_at`,
-      [id, description.trim(), github_link.trim()]
+      [id, description.trim(), github_link?.trim() || null]
     );
     res.status(201).json({ submission: result.rows[0] });
   } catch (error) {

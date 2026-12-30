@@ -43,6 +43,8 @@ const SHAPES = {
       <path d="M10.4 10.4L14 14" />
     </>
   ),
+  inbox: <path d="M2 9.2h3l1 1.8h4l1-1.8h3M2 9.2L4 3h8l2 6.2V13H2z" />,
+  plus: <path d="M8 3v10M3 8h10" />,
   chevron: <path d="M6 3.5L10.5 8 6 12.5" />,
   sort: <path d="M5 3v10M2.6 10.6L5 13l2.4-2.4M9.5 4.5H14M9.5 8H13M9.5 11.5H12" />,
   logout: <path d="M6.5 2.5H3v11h3.5M10 5l3 3-3 3M13 8H6.5" />,

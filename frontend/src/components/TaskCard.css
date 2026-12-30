@@ -23,8 +23,13 @@
   white-space: nowrap;
 }
 
-.task-card .status {
-  margin-left: 8px;
+.task-card-note {
+  display: block;
+  margin: 0 8px;
+  overflow: hidden;
+  color: var(--text-soft);
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }
 
 /* Three stacked pictures: left, right, then the front one */

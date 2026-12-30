@@ -42,7 +42,8 @@ p {
 
 button,
 input,
-textarea {
+textarea,
+select {
   font: inherit;
   color: inherit;
 }
@@ -131,6 +132,10 @@ textarea {
   color: #fff;
 }
 
+.button-red {
+  color: var(--red);
+}
+
 .link-button {
   padding: 0;
   border: 0;
@@ -174,6 +179,10 @@ textarea.input {
   min-height: 76px;
   padding: 9px 12px;
   resize: vertical;
+}
+
+select.input {
+  background: #262626;
 }
 
 .input::placeholder {

@@ -7,8 +7,12 @@
 .section-head {
   display: flex;
   align-items: center;
-  justify-content: space-between;
+  gap: 8px;
   min-height: 34px;
+}
+
+.section-head .section-title {
+  margin-right: auto;
 }
 
 .cards {
@@ -191,6 +195,18 @@
 
 .feedback p {
   color: var(--text);
+}
+
+.github-link {
+  color: var(--sky);
+  overflow-wrap: anywhere;
+  text-underline-offset: 3px;
+}
+
+.review-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
 }
 
 .status-picker {
