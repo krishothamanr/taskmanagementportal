@@ -1,6 +1,8 @@
 import { Router } from 'express';
 import pool from '../db.js';
 import { requireAuth, requireAdmin } from '../middleware/auth.js';
+import {UNIQUE_VIOLATION} from '../userRules.js';
+
 
 const router = Router();
 
@@ -82,6 +84,48 @@ router.patch('/:id/status', requireAuth, async (req, res) => {
     return res.status(404).json({ error: 'Task not found or already closed' });
   }
   res.json({ task: result.rows[0] });
+});
+
+
+router.post('/:id/submissions', requireAuth, async (req, res) => {
+  const id = Number(req.params.id);
+  if (!Number.isInteger(id)) {
+    return res.status(400).json({ error: 'Invalid task id' });
+  }
+
+  const {description , github_link} = req.body ?? {};
+  if (typeof description !== 'string' || !description.trim()) {
+    return res.status(400).json({ error: 'Description is required' });
+  }
+  if (typeof github_link !== 'string' || github_link.trim().length > 255 || !github_link.trim().startsWith('https://github.com/')) {
+    return res.status(400).json({ error: 'A valid GitHub link is required' });
+  }
+  const taskResult = await pool.query(
+    'SELECT status FROM tasks WHERE id = $1 AND assigned_to = $2',
+    [id, req.user.id]
+  );
+  const task = taskResult.rows[0];
+  if (!task) {
+    return res.status(404).json({ error: 'Task not found' });
+  }
+  if (task.status !== 'completed') {
+    return res.status(409).json({ error: 'Mark the task as completed first' });
+  }
+
+  try {
+    const result = await pool.query(
+      `INSERT INTO submissions (task_id, description, github_link)
+       VALUES ($1, $2, $3)
+       RETURNING id, task_id, description, github_link, review_status, submitted_at`,
+      [id, description.trim(), github_link.trim()]
+    );
+    res.status(201).json({ submission: result.rows[0] });
+  } catch (error) {
+    if (error.code === UNIQUE_VIOLATION) {
+      return res.status(409).json({ error: 'This task is already waiting for review' });
+    }
+    throw error;
+  }
 });
 
 export default router;
